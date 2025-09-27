@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RJ Couriers - Contact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>RJ Couriers</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="booking.html">Book</a>
+      <a href="tracking.html">Track</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <label>Your Email: <input type="email" id="contactEmail" required></label>
+      <label>Message: <textarea id="contactMsg" required></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+  </main>
+  <footer>© 2025 RJ Couriers</footer>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", e=>{
+      e.preventDefault();
+      alert("Thank you for contacting us!");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

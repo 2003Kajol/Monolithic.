@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RJ Couriers - Pricing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>RJ Couriers</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="booking.html">Book</a>
+      <a href="tracking.html">Track</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Pricing Calculator</h2>
+    <label>Weight (kg): <input type="number" id="priceWeight" value="1"></label>
+    <label>Speed:
+      <select id="speed">
+        <option value="standard">Standard</option>
+        <option value="express">Express</option>
+      </select>
+    </label>
+    <button id="calcPrice">Calculate</button>
+    <div id="priceResult"></div>
+  </main>
+  <footer>© 2025 RJ Couriers</footer>
+  <script>
+    document.getElementById("calcPrice").addEventListener("click", ()=>{
+      const w = parseFloat(document.getElementById("priceWeight").value) || 0;
+      const speed = document.getElementById("speed").value;
+      let base = 50 + w*12;
+      if(speed==="express") base *= 1.6;
+      document.getElementById("priceResult").textContent = "₹ " + Math.round(base);
+    });
+  </script>
+</body>
+</html>

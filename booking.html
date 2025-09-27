@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RJ Couriers - Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>RJ Couriers</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="booking.html">Book</a>
+      <a href="tracking.html">Track</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Book a Shipment</h2>
+    <form id="bookingForm">
+      <label>Sender: <input type="text" id="sender" required></label>
+      <label>Receiver: <input type="text" id="receiver" required></label>
+      <label>Pickup postal code: <input type="text" id="pickup" required></label>
+      <label>Delivery postal code: <input type="text" id="delivery" required></label>
+      <label>Weight (kg): <input type="number" id="weight" min="0.1" step="0.1" required></label>
+      <button type="submit">Create Booking</button>
+    </form>
+    <div id="bookingResult"></div>
+  </main>
+  <footer>© 2025 RJ Couriers</footer>
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", e=>{
+      e.preventDefault();
+      const id = "RJ" + Date.now().toString().slice(-6);
+      const booking = {
+        sender: document.getElementById("sender").value,
+        receiver: document.getElementById("receiver").value,
+        pickup: document.getElementById("pickup").value,
+        delivery: document.getElementById("delivery").value,
+        weight: document.getElementById("weight").value,
+        status: "Created"
+      };
+      const store = JSON.parse(localStorage.getItem("rj_bookings")||"{}");
+      store[id] = booking;
+      localStorage.setItem("rj_bookings", JSON.stringify(store));
+      document.getElementById("bookingResult").textContent = "Booking created! ID: " + id;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

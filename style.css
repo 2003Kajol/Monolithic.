@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin:0; background:#f9fafb; color:#111; }
+header { background:#0b63d6; color:white; padding:10px; }
+header h1 { display:inline; margin-right:20px; }
+nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+main { padding:20px; }
+footer { text-align:center; padding:10px; margin-top:20px; background:#eee; }
+form label { display:block; margin:10px 0; }
+input, textarea { padding:6px; width:100%; }
+button { margin-top:10px; background:#0b63d6; color:white; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; }

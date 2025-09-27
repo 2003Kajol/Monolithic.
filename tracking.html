@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RJ Couriers - Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>RJ Couriers</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="booking.html">Book</a>
+      <a href="tracking.html">Track</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Track a Shipment</h2>
+    <form id="trackForm">
+      <label>Tracking ID: <input type="text" id="trackId" required></label>
+      <button type="submit">Track</button>
+    </form>
+    <div id="trackResult"></div>
+  </main>
+  <footer>© 2025 RJ Couriers</footer>
+  <script>
+    document.getElementById("trackForm").addEventListener("submit", e=>{
+      e.preventDefault();
+      const id = document.getElementById("trackId").value.trim();
+      const store = JSON.parse(localStorage.getItem("rj_bookings")||"{}");
+      const item = store[id];
+      const result = document.getElementById("trackResult");
+      if(item){
+        result.textContent = "Status for " + id + ": " + (item.status || "Created");
+      } else {
+        result.textContent = "No shipment found for ID " + id;
+      }
+    });
+  </script>
+</body>
+</html>
